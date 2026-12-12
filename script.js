@@ -34,6 +34,7 @@ const board = (() => {
             input.type = "number";
             input.min = 0;
             input.classList.add("mobInput");
+            input.classList.add(string);
             input.value = mob[string];
             container.appendChild(input);
             
@@ -66,8 +67,7 @@ const board = (() => {
             input.type = "number";
             input.min = 0;
             input.classList.add("mobInput");
-            const key = Object.keys(mob).find(key => mob[key] === string);
-            input.value = mob.key;
+            input.value = mob[string];
             container.appendChild(input);
 
             card.appendChild(container);
@@ -88,6 +88,18 @@ const board = (() => {
             const btn = document.createElement("button");
             btn.textContent = "PRONE";
             btn.classList.add("mobBtn");
+            btn.addEventListener("click", () => {
+                if(btn.classList.contains("active")) {
+                    if(btn.closest(".card").querySelector(".increm").valueAsNumber >= 2) {
+                        if(confirm("Spend 2 increments to get up?")) {
+                            btn.closest(".card").querySelector(".increm").valueAsNumber = btn.closest(".card").querySelector(".increm").valueAsNumber - 2;
+                            btn.classList.toggle("active");
+                        }
+                    }
+                    else alert("Not enough increments to get up");
+                }
+                else btn.classList.toggle("active");
+            });
             container.appendChild(btn);
 
             card.appendChild(container);
@@ -98,7 +110,38 @@ const board = (() => {
         document.getElementById("board").appendChild(card);
     };
 
+    /*
+//bleed
+document.getElementById("bleedImg").addEventListener("click", () => {
+    const bleedCounter = document.getElementById("bleed");
+    if(bleedCounter.valueAsNumber > 0) {
+        if(confirm("Update bleed?")) {
+            counters.HP.value = counters.HP.value - bleedCounter.valueAsNumber;
+            counters.HP.getCountersSelector().forEach((element, j) => {
+                element.classList.toggle("active", j < counters.HP.value);
+            });
+            if(bleedCounter.valueAsNumber < 2) bleedCounter.valueAsNumber = 0;
+            else bleedCounter.valueAsNumber = bleedCounter.valueAsNumber - 2;
+            document.dispatchEvent(autosave);
+        }
+    }
+});
 
+//burn
+document.getElementById("burnImg").addEventListener("click", () => {
+    const burnCounter = document.getElementById("burn");
+    if(burnCounter.valueAsNumber > 0) {
+        if(confirm("Update burn?")) {
+            counters.HP.value = counters.HP.value - burnCounter.valueAsNumber;
+            counters.HP.getCountersSelector().forEach((element, j) => {
+                element.classList.toggle("active", j < counters.HP.value);
+            });
+            if(burnCounter.valueAsNumber >= 1 && burnCounter.valueAsNumber < 5) burnCounter.valueAsNumber++;
+            else if(burnCounter.valueAsNumber >= 5) burnCounter.valueAsNumber = burnCounter.valueAsNumber + 3;
+            document.dispatchEvent(autosave);
+        }
+    }
+});*/
 
     return {printCard};
 })();

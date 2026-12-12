@@ -180,6 +180,10 @@ body {
     width: fit-content;
 }
 
+.active {
+    background-color: var(--bg-grey);
+}
+
 .delBtn {
     width: fit-content;
     height: fit-content;
