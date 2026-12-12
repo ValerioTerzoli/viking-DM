@@ -64,137 +64,141 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 :root {
-    --bg-grey: rgb(106, 106, 106);
-    --menu-grey: rgb(122, 122, 122);
-    --light-grey: rgb(174, 174, 174);
-    --card-border: black;
+  --bg-grey: rgb(106, 106, 106);
+  --menu-grey: rgb(122, 122, 122);
+  --light-grey: rgb(174, 174, 174);
+  --card-border: black;
 }
 
 body {
-    font-family: 'Philosopher', sans-serif;
-    display: flex;
-    justify-content: space-between;
-    width: 100vw;
-    height: 100vh;
+  font-family: 'Philosopher', sans-serif;
+  display: flex;
+  justify-content: space-between;
+  width: 100vw;
+  height: 100vh;
 }
 
 #menu {
-    flex: 0 0 auto;
-    width: 15%;
-    background-color: var(--menu-grey);
+  flex: 0 0 auto;
+  width: 15%;
+  background-color: var(--menu-grey);
 }
 
 #board {
-    min-height: 0;
-    max-height: 100%;
-    overflow-y: auto;
-    flex: 1;
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(18%, 1fr));
-    gap: 5px;
-    padding: 5px;
-    background-color: var(--bg-grey);
+  min-height: 0;
+  max-height: 100%;
+  overflow-y: auto;
+  flex: 1;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(18%, 1fr));
+  gap: 5px;
+  padding: 5px;
+  background-color: var(--bg-grey);
 }
 
 
 
 
 .card {
-    text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.5);  
-    height: fit-content;
-    background-color: var(--light-grey);
-    display: grid;
-    grid-template-columns: repeat(5, 1fr);
-    gap: 2px;
-    padding: 10px;
-    border: 5px solid var(--card-border);
-    border-radius: 15px;
+  text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.5);  
+  height: fit-content;
+  background-color: var(--light-grey);
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 2px;
+  padding: 10px;
+  border: 5px solid var(--card-border);
+  border-radius: 15px;
 }
 
 .red {
-    --card-border: rgb(255, 125, 124);
+  --card-border: rgb(255, 125, 124);
 }
 
 .blue {
-    --card-border: rgb(125, 125, 255);
+  --card-border: rgb(125, 125, 255);
 }
 
 .purple {
-    --card-border: rgb(128, 65, 128);
+  --card-border: rgb(128, 65, 128);
 }
 
 .yellow {
-    --card-border: rgb(255, 255, 122);
+  --card-border: rgb(255, 255, 122);
 }
 
 .green {
-    --card-border: rgb(65, 131, 65);
+  --card-border: rgb(65, 131, 65);
 }
 
 
 .card > * {
-    min-width: 0;
+  min-width: 0;
 }
 
 .text,
 .name {
-    resize: none;
-    width: 100%;
-    background-color: transparent;
-    border-radius: 10px;
+  resize: none;
+  width: 100%;
+  background-color: transparent;
+  border-radius: 10px;
 }
 
 .name {
-    grid-column: 1 / span 3;
-    height: 40px;
-    font-size: 1.3rem;
-    font-weight: bold;
-    font-family: 'Megrim', sans-serif;
+  grid-column: 1 / span 3;
+  height: 40px;
+  font-size: 1.3rem;
+  font-weight: bold;
+  font-family: 'Megrim', sans-serif;
 }
 
 .text {
-    grid-row: 2 / span 3;
-    grid-column: 1/ span 3;
-    field-sizing: content;
+  grid-row: 2 / span 3;
+  grid-column: 1/ span 3;
+  field-sizing: content;
 }
 
 .inputContainer {
-    text-align: center;
+  text-align: center;
 }
 
 .mobInput,
 .mobBtn,
 .delBtn {
-    width: 65%;
-    background-color: var(--menu-grey);
-    border: 0;
-    border-radius: 10px;
-    font-size: 0.9rem;
-    margin: 0 auto;
-    text-align: center;
+  width: 65%;
+  background-color: var(--menu-grey);
+  border: 0;
+  border-radius: 10px;
+  font-size: 0.9rem;
+  margin: 0 auto;
 }
 
 .mobBtn {
-    background-color: var(--light-grey);
-    border: 2px solid var(--bg-grey);
-    width: fit-content;
+  background-color: var(--light-grey);
+  border: 2px solid var(--bg-grey);
+  width: fit-content;
 }
 
 .active {
-    background-color: var(--bg-grey);
+   background-color: var(--bg-grey);
 }
 
 .delBtn {
-    width: fit-content;
-    height: fit-content;
-    padding: 5px 10px;
-    margin: 5px auto;
+  width: fit-content;
+  height: fit-content;
+  padding: 5px 10px;
+  margin: 5px auto;
 }
 
 .inputContainer > p {
-    display: inline;
+  display: inline;
 }
 
 input[type="number"] {
-  -moz-appearance: textfield; /* hides spinner by default */
+  appearance: textfield; /* hides spinner by default */
+}
+
+input[type="number"]:hover,
+input[type="number"]:focus {
+  appearance: auto;
 }
