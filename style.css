@@ -162,6 +162,10 @@ body {
   text-align: center;
 }
 
+input[type=number].mobInput {
+  padding: 0 0 0 5px;
+}
+
 .mobInput,
 .mobBtn,
 .delBtn {
