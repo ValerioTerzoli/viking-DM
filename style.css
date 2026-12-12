@@ -1,0 +1,187 @@
+/* 1. Use a more-intuitive box-sizing model */
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+/* 2. Remove default margin */
+*:not(dialog) {
+  margin: 0;
+}
+
+/* 3. Enable keyword animations */
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    interpolate-size: allow-keywords;
+  }
+}
+
+body {
+  /* 4. Increase line-height */
+  line-height: 1.5;
+  /* 5. Improve text rendering */
+  -webkit-font-smoothing: antialiased;
+}
+
+/* 6. Improve media defaults */
+img, picture, video, canvas, svg {
+  display: block;
+  max-width: 100%;
+}
+
+/* 7. Inherit fonts for form controls */
+input, button, textarea, select {
+  font: inherit;
+}
+
+/* 8. Avoid text overflows */
+p, h1, h2, h3, h4, h5, h6 {
+  overflow-wrap: break-word;
+}
+
+/* 9. Improve line wrapping */
+p {
+  text-wrap: pretty;
+}
+h1, h2, h3, h4, h5, h6 {
+  text-wrap: balance;
+}
+
+/*
+  10. Create a root stacking context
+*/
+#root, #__next {
+  isolation: isolate;
+}
+
+
+/*///////////////////////////////////////////////////////////////////////////////*/
+@font-face {
+  font-family: 'Megrim';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('https://cdn.jsdelivr.net/fontsource/fonts/megrim@5.3.0/latin-400-normal.woff2') format('woff2');
+}
+
+:root {
+    --bg-grey: rgb(106, 106, 106);
+    --menu-grey: rgb(122, 122, 122);
+    --light-grey: rgb(174, 174, 174);
+    --card-border: black;
+}
+
+body {
+    font-family: 'Philosopher', sans-serif;
+    display: flex;
+    justify-content: space-between;
+    width: 100vw;
+    height: 100vh;
+}
+
+#menu {
+    flex: 0 0 auto;
+    width: 15%;
+    background-color: var(--menu-grey);
+}
+
+#board {
+    min-height: 0;
+    max-height: 100%;
+    overflow-y: auto;
+    flex: 1;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(18%, 1fr));
+    gap: 5px;
+    padding: 5px;
+    background-color: var(--bg-grey);
+}
+
+
+
+
+.card {
+    text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.5);  
+    height: fit-content;
+    background-color: var(--light-grey);
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 2px;
+    padding: 10px;
+    border: 5px solid var(--card-border);
+    border-radius: 15px;
+}
+
+.red {
+    --card-border: rgb(255, 125, 124);
+}
+
+.blue {
+    --card-border: rgb(125, 125, 255);
+}
+
+.purple {
+    --card-border: rgb(128, 65, 128);
+}
+
+.yellow {
+    --card-border: rgb(255, 255, 122);
+}
+
+.green {
+    --card-border: rgb(65, 131, 65);
+}
+
+
+.card > * {
+    min-width: 0;
+}
+
+.text,
+.name {
+    resize: none;
+    width: 100%;
+    background-color: transparent;
+    border-radius: 10px;
+}
+
+.name {
+    grid-column: 1 / span 3;
+    height: 50px;
+    font-size: 1.3rem;
+    font-weight: bold;
+    font-family: 'Megrim', sans-serif;
+}
+
+.text {
+    grid-row: 2 / span 3;
+    grid-column: 1/ span 3;
+    field-sizing: content;
+}
+
+.inputContainer {
+    text-align: center;
+}
+
+.mobInput,
+.mobBtn {
+    width: 65%;
+    background-color: var(--menu-grey);
+    border: 0;
+    border-radius: 10px;
+    font-size: 0.9rem;
+    margin: 0 auto;
+}
+
+.mobBtn {
+    background-color: var(--light-grey);
+    border: 2px solid var(--bg-grey);
+    width: fit-content;
+}
+
+.inputContainer > p {
+    display: inline;
+}
+
+input[type="number"] {
+  -moz-appearance: textfield; /* hides spinner by default */
+}

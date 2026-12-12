@@ -1,10 +1,10 @@
-function createMob(name, text, hp, increments, armor, reflex, shield, shieldHp) {
+function createMob(name, text, hp, increm, armor, reflex, shield, shieldHp, dc, color) {
     let stun = 0;
     let bleed = 0;
     let burn = 0;
     let fear = 0;
     let knockdown = false;
-    return {name, text, hp, increments, armor, reflex, shield, shieldHp, stun, bleed, burn, fear, knockdown};
+    return {name, text, hp, increm, armor, reflex, shield, shieldHp, dc, stun, bleed, burn, fear, knockdown, color};
 }
 
 const board = (() => {
@@ -12,7 +12,7 @@ const board = (() => {
         const card = document.createElement("div");
         card.classList.add("card");
         
-        const name = document.createElement("h4");
+        const name = document.createElement("textarea");
         name.classList.add("name");
         name.textContent = mob.name;
         card.appendChild(name);
@@ -25,7 +25,10 @@ const board = (() => {
         function createInput(string) {
             const container = document.createElement("div");
             container.classList.add("inputContainer");
-            container.textContent = string.toUpperCase();
+            
+            const name = document.createElement("h6");
+            name.textContent = string.toUpperCase();
+            container.appendChild(name);
 
             const input = document.createElement("input");
             input.type = "number";
@@ -41,9 +44,11 @@ const board = (() => {
             card.appendChild(container);
         }
 
-        for(let i = 2; i <= 7; i++) {
+        for(let i = 2; i <= 8; i++) {
             createInput(Object.keys(mob)[i]);
         }
+
+        card.appendChild(document.createElement("div"));
 
         function createNumberStatus(string) {
             const container = document.createElement("div");
@@ -64,7 +69,7 @@ const board = (() => {
             card.appendChild(container);
         }
 
-        for(let i = 8; i <= 11; i++) {
+        for(let i = 9; i <= 12; i++) {
             createNumberStatus(Object.keys(mob)[i]);
         }
 
@@ -78,10 +83,13 @@ const board = (() => {
 
             const btn = document.createElement("button");
             btn.textContent = "PRONE";
+            btn.classList.add("mobBtn");
             container.appendChild(btn);
 
             card.appendChild(container);
         })();
+
+        card.classList.add(mob.color);
 
         document.getElementById("board").appendChild(card);
     };
@@ -92,6 +100,22 @@ const board = (() => {
 })();
 
 
-const knight = createMob("Fort", "Nite", 1, 1, 1, 1, 1, 1);
+const knight = createMob("Fort", "Nite", 1, 1, 1, 1, 1, 1, 1, "red");
 
 board.printCard(knight);
+board.printCard(knight);
+board.printCard(knight);
+board.printCard(knight);
+board.printCard(knight);
+board.printCard(knight);
+board.printCard(knight);
+board.printCard(knight);
+board.printCard(knight);
+board.printCard(knight);
+board.printCard(knight);
+board.printCard(knight);
+board.printCard(knight);
+board.printCard(knight);
+board.printCard(knight);
+board.printCard(knight);
+
