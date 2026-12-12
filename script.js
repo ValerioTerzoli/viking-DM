@@ -185,11 +185,14 @@ const menu = (() => {
         nameInput.type = "text";
         nameInput.addEventListener("keydown", (e) => {
             if(e.key === "Enter") {
-                e.preventDefault();
-                folderArr.push(createFolder(nameInput.value));
-                menu.addFolder(folderArr.find((folder) => folder.name === nameInput.value));
-                nameInput.remove();
+                if(nameInput.value === "") nameInput.remove();
+                else {
+                    folderArr.push(createFolder(nameInput.value));
+                    menu.addFolder(folderArr.find((folder) => folder.name === nameInput.value));
+                    nameInput.remove();
+                }
             }
+            if(e.key === "Escape") nameInput.remove();
         });
         document.getElementById("menu").appendChild(nameInput);
         nameInput.focus();
