@@ -46,9 +46,13 @@ const board = (() => {
 
         for(let i = 2; i <= 8; i++) {
             createInput(Object.keys(mob)[i]);
+            if(i === 2) {
+                const delBtn = document.createElement("button");
+                delBtn.classList.add("delBtn");
+                delBtn.textContent = "X";
+                card.appendChild(delBtn);
+            }
         }
-
-        card.appendChild(document.createElement("div"));
 
         function createNumberStatus(string) {
             const container = document.createElement("div");
