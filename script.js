@@ -203,7 +203,14 @@ const menu = (() => {
 
         const delBtn = document.createElement("button");
         delBtn.textContent = "X";
+        delBtn.addEventListener("click", () => {
+            if(confirm("Delete Folder?")){
+                folderArr.splice(folderArr.findIndex(f => f === folder), 1);
+                li.remove();
+            }
+        });
         btnContainer.appendChild(delBtn);
+
         summary.appendChild(btnContainer);
 
         const mobList = document.createElement("ul");
