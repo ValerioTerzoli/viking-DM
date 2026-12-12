@@ -149,7 +149,7 @@ function createFolder(name) {
     return {name, getMobs, addMob};
 }
 
-const menu = (() => {
+const menu = (() => {    
     const addFolder = (folder) => {
         const detail = document.createElement("details");
         
@@ -178,10 +178,30 @@ const menu = (() => {
         document.getElementById("menu").appendChild(detail);
     }    
 
+    let folderArr = [];
 
+    document.getElementById("newFolder").addEventListener("click", () => {
+        const nameInput = document.createElement("input");
+        nameInput.type = "text";
+        nameInput.addEventListener("keydown", (e) => {
+            if(e.key === "Enter") {
+                e.preventDefault();
+                folderArr.push(createFolder(nameInput.value));
+                menu.addFolder(folderArr.find((folder) => folder.name === nameInput.value));
+                nameInput.remove();
+            }
+        });
+        document.getElementById("menu").appendChild(nameInput);
+        nameInput.focus();
+    });
 
     return {addFolder};
 })();
+
+
+
+
+
 
 const fold = createFolder("Squiberto");
 const knight = createMob("Fort", "Nite", 1, 1, 1, 1, 1, 1, 1, "red");
