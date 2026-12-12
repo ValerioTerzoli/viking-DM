@@ -45,12 +45,16 @@ const board = (() => {
             card.appendChild(container);
         }
 
+        const delBtn = document.createElement("button");
+        delBtn.classList.add("delBtn");
+        delBtn.textContent = "X";
+        delBtn.addEventListener("click", () => {
+            if(confirm("Delete?")) card.remove();
+        })
+
         for(let i = 2; i <= 8; i++) {
             createInput(Object.keys(mob)[i]);
             if(i === 2) {
-                const delBtn = document.createElement("button");
-                delBtn.classList.add("delBtn");
-                delBtn.textContent = "X";
                 card.appendChild(delBtn);
             }
         }
@@ -131,44 +135,60 @@ const board = (() => {
         document.getElementById("board").appendChild(card);
     };
 
-    /*
-//bleed
-document.getElementById("bleedImg").addEventListener("click", () => {
-    const bleedCounter = document.getElementById("bleed");
-    if(bleedCounter.valueAsNumber > 0) {
-        if(confirm("Update bleed?")) {
-            counters.HP.value = counters.HP.value - bleedCounter.valueAsNumber;
-            counters.HP.getCountersSelector().forEach((element, j) => {
-                element.classList.toggle("active", j < counters.HP.value);
-            });
-            if(bleedCounter.valueAsNumber < 2) bleedCounter.valueAsNumber = 0;
-            else bleedCounter.valueAsNumber = bleedCounter.valueAsNumber - 2;
-            document.dispatchEvent(autosave);
-        }
-    }
-});
-
-//burn
-document.getElementById("burnImg").addEventListener("click", () => {
-    const burnCounter = document.getElementById("burn");
-    if(burnCounter.valueAsNumber > 0) {
-        if(confirm("Update burn?")) {
-            counters.HP.value = counters.HP.value - burnCounter.valueAsNumber;
-            counters.HP.getCountersSelector().forEach((element, j) => {
-                element.classList.toggle("active", j < counters.HP.value);
-            });
-            if(burnCounter.valueAsNumber >= 1 && burnCounter.valueAsNumber < 5) burnCounter.valueAsNumber++;
-            else if(burnCounter.valueAsNumber >= 5) burnCounter.valueAsNumber = burnCounter.valueAsNumber + 3;
-            document.dispatchEvent(autosave);
-        }
-    }
-});*/
 
     return {printCard};
 })();
 
 
+function createFolder(name) {
+    let mobs = [];
+
+    const getMobs = () => mobs;
+    const addMob = (mob) => mobs.push(mob);
+
+    return {name, getMobs, addMob};
+}
+
+const menu = (() => {
+    const addFolder = (folder) => {
+        const detail = document.createElement("details");
+        
+        const name = document.createElement("summary");
+        name.textContent = folder.name;
+        detail.appendChild(name);
+
+        const btnContainer = document.createElement("div");
+        const edit = document.createElement("button");
+        edit.textContent = "E";
+        btnContainer.appendChild(edit);
+
+        const delBtn = document.createElement("button");
+        delBtn.textContent = "X";
+        btnContainer.appendChild(delBtn);
+        name.appendChild(btnContainer);
+
+        const mobList = document.createElement("ul");
+        folder.getMobs().forEach((mob) => {
+            const liMob = document.createElement("li");
+            liMob.textContent = mob.name;
+            mobList.appendChild(liMob);
+        });
+        detail.appendChild(mobList);
+
+        document.getElementById("menu").appendChild(detail);
+    }    
+
+
+
+    return {addFolder};
+})();
+
+const fold = createFolder("Squiberto");
 const knight = createMob("Fort", "Nite", 1, 1, 1, 1, 1, 1, 1, "red");
+
+fold.addMob(knight);
+
+menu.addFolder(fold);
 
 board.printCard(knight);
 board.printCard(knight);

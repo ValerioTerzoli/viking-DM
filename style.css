@@ -80,9 +80,22 @@ body {
 
 #menu {
   flex: 0 0 auto;
-  width: 15%;
+  width: 12%;
   background-color: var(--menu-grey);
+  padding: 15px;
 }
+
+summary {
+  display: flex;
+  justify-content: space-between;
+}
+
+
+
+
+
+
+
 
 #board {
   min-height: 0;
@@ -95,9 +108,6 @@ body {
   padding: 5px;
   background-color: var(--bg-grey);
 }
-
-
-
 
 .card {
   text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.5);  
