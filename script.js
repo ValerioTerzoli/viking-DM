@@ -151,31 +151,71 @@ function createFolder(name) {
 
 const menu = (() => {    
     const addFolder = (folder) => {
+        folderArr.push(folder);
+
+        const li = document.createElement("li");
+        
         const detail = document.createElement("details");
         
-        const name = document.createElement("summary");
-        name.textContent = folder.name;
-        detail.appendChild(name);
+        const summary = document.createElement("summary");
+        const nameSpan = document.createElement("span");
+        nameSpan.textContent = folder.name;
+        summary.appendChild(nameSpan);
+        detail.appendChild(summary);
 
         const btnContainer = document.createElement("div");
         const edit = document.createElement("button");
         edit.textContent = "E";
+        edit.addEventListener("click", () => {
+            nameSpan.style.display = "none";
+            btnContainer.style.display = "none";
+
+            const nameInput = document.createElement("input");
+            nameInput.type = "text";
+            nameInput.value = folder.name;
+            nameInput.addEventListener("keydown", (e) => {
+                if(e.key === "Enter") {
+                    if(nameInput.value === "") nameInput.remove();
+                    else {
+                        folder.name = nameInput.value;
+                        nameSpan.textContent = nameInput.value; 
+                        nameInput.remove();
+                    }
+                    nameSpan.style.display = "";
+                    btnContainer.style.display = "";
+                }
+                if(e.key === "Escape") {
+                    nameInput.remove();
+                    nameSpan.style.display = "";
+                    btnContainer.style.display = "";
+                }
+                
+            });
+            li.prepend(nameInput);
+            nameInput.focus();
+            nameInput.select()
+        });
         btnContainer.appendChild(edit);
+
+        const newMob = document.createElement("button");
+        newMob.textContent = "+";
+        btnContainer.appendChild(newMob);
 
         const delBtn = document.createElement("button");
         delBtn.textContent = "X";
         btnContainer.appendChild(delBtn);
-        name.appendChild(btnContainer);
+        summary.appendChild(btnContainer);
 
         const mobList = document.createElement("ul");
+        mobList.classList.add("ulMobs");
         folder.getMobs().forEach((mob) => {
             const liMob = document.createElement("li");
             liMob.textContent = mob.name;
             mobList.appendChild(liMob);
         });
         detail.appendChild(mobList);
-
-        document.getElementById("menu").appendChild(detail);
+        li.appendChild(detail);
+        document.getElementById("ulFolder").appendChild(li);
     }    
 
     let folderArr = [];
@@ -187,8 +227,7 @@ const menu = (() => {
             if(e.key === "Enter") {
                 if(nameInput.value === "") nameInput.remove();
                 else {
-                    folderArr.push(createFolder(nameInput.value));
-                    menu.addFolder(folderArr.find((folder) => folder.name === nameInput.value));
+                    menu.addFolder(createFolder(nameInput.value));
                     nameInput.remove();
                 }
             }
