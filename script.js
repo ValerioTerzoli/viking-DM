@@ -65,10 +65,31 @@ const board = (() => {
 
             const input = document.createElement("input");
             input.type = "number";
-            input.min = 0;
             input.classList.add("mobInput");
             input.value = mob[string];
             container.appendChild(input);
+
+            image.addEventListener("click", () => {
+                if(input.valueAsNumber > 0) {
+                    if(confirm(`Update ${string}?`)) {
+                        input.dispatchEvent(new CustomEvent(`update${string}`));
+                    }
+                }
+            });
+
+            input.addEventListener(`update${string}`, () => {
+                if(string === "stun" || string === "fear") input.closest(".card").querySelector(".increm").valueAsNumber = input.closest(".card").querySelector(".increm").valueAsNumber - input.valueAsNumber;
+                if(string === "bleed" || string === "burn") input.closest(".card").querySelector(".hp").valueAsNumber = input.closest(".card").querySelector(".hp").valueAsNumber - input.valueAsNumber;
+
+                if(string === "stun" || string === "bleed") {
+                    if(input.valueAsNumber < 2) input.valueAsNumber = 0;
+                    else input.valueAsNumber = input.valueAsNumber - 2;
+                }
+                if(string === "burn") {
+                    if(input.valueAsNumber >= 1 && input.valueAsNumber < 5) input.valueAsNumber++;
+                    else if(input.valueAsNumber >= 5) input.valueAsNumber = input.valueAsNumber + 3;
+                }
+            })
 
             card.appendChild(container);
         }
