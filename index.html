@@ -14,9 +14,30 @@
     <div id="board"></div>
     <div id="menu">
         <button id="newFolder">NEW FOLDER</button>
-        <ul id="ulFolder">
-
-        </ul>
+        <ul id="ulFolder"></ul>
+        <dialog id="newMobDialog">
+            <h2>Create new Mob</h2>
+            <form method="dialog">
+                <label>Name <input type="text" name="mobName" required></label>
+                <label>Text <input type="text" name="mobText" required></label>
+                <label>HP <input type="number" name="hp" min="0" value="0" required></label>
+                <label>Increm <input type="number" name="increm" min="0" value="0" required></label>
+                <label>Armor <input type="number" name="armor" min="0" value="0" required></label>
+                <label>Reflex <input type="number" name="reflex" min="0" value="0" required></label>
+                <label>Shield <input type="number" name="shield" min="0" value="0" required></label>
+                <label>ShieldHP <input type="number" name="shieldHp" min="0" value="0" required></label>
+                <label>DC <input type="number" name="dc" min="0" value="0" required></label>
+                <label>Color <select name="color" required>
+                    <option value="red">Red</option>
+                    <option value="blue">Blue</option>
+                    <option value="purple">Purple</option>
+                    <option value="yellow">Yellow</option>
+                    <option value="green">Green</option>
+                </select></label>
+                <button type="submit">Create</button>
+                <button value="cancel">Cancel</button>
+            </form>
+        </dialog>
     </div>
 </body>
 </html>

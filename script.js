@@ -150,6 +150,15 @@ function createFolder(name) {
 }
 
 const menu = (() => {    
+    const printMobs = (folder, appendTarget) => {
+        appendTarget.replaceChildren();
+        folder.getMobs().forEach((mob) => {
+            const liMob = document.createElement("li");
+            liMob.textContent = mob.name;
+            appendTarget.appendChild(liMob);
+        });
+    };
+    
     const addFolder = (folder) => {
         folderArr.push(folder);
 
@@ -199,6 +208,21 @@ const menu = (() => {
 
         const newMob = document.createElement("button");
         newMob.textContent = "+";
+        newMob.addEventListener("click", () => {
+            newMobDialog.showModal();
+        });
+        document.getElementById("newMobDialog").addEventListener("close", (e) => {
+            if(e.target.returnValue === "cancel") return;  // cancelled
+            const d = new FormData(e.target.querySelector("form"));
+            const mob = createMob(
+                d.get("mobName"), d.get("mobText"),
+                +d.get("hp"), +d.get("increm"), +d.get("armor"),
+                +d.get("reflex"), +d.get("shield"), +d.get("shieldHp"),
+                +d.get("dc"), d.get("color")
+            );
+            folder.addMob(mob);
+            printMobs(folder, mobList);
+        });
         btnContainer.appendChild(newMob);
 
         const delBtn = document.createElement("button");
@@ -215,12 +239,9 @@ const menu = (() => {
 
         const mobList = document.createElement("ul");
         mobList.classList.add("ulMobs");
-        folder.getMobs().forEach((mob) => {
-            const liMob = document.createElement("li");
-            liMob.textContent = mob.name;
-            mobList.appendChild(liMob);
-        });
+        printMobs(folder, mobList);
         detail.appendChild(mobList);
+        
         li.appendChild(detail);
         document.getElementById("ulFolder").appendChild(li);
     }    
