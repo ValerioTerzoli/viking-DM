@@ -156,6 +156,7 @@ const menu = (() => {
         folder.getMobs().forEach((mob) => {
             const liMob = document.createElement("li");
             liMob.textContent = mob.name;
+            liMob.classList.add("liMob");
             
             const btnContainer = document.createElement("div");
             const edit = document.createElement("button");
@@ -255,6 +256,16 @@ const menu = (() => {
         const newMobBtn = document.createElement("button");
         newMobBtn.textContent = "+";
         newMobBtn.addEventListener("click", () => {
+            document.getElementById("mobName").value = "";
+            document.getElementById("hp").value = "";
+            document.getElementById("increm").value = "";
+            document.getElementById("armor").value = "";
+            document.getElementById("reflex").value = "";
+            document.getElementById("shield").value = "";
+            document.getElementById("shieldHp").value = "";
+            document.getElementById("dc").value = "";
+            document.getElementById("color").value = "red";
+            document.getElementById("mobText").value = "";
             newMobDialog.showModal();
         });
 
