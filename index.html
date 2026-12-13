@@ -16,7 +16,6 @@
         <button id="newFolder">NEW FOLDER</button>
         <ul id="ulFolder"></ul>
         <dialog id="newMobDialog">
-            <h2>Create new Mob</h2>
             <form method="dialog">
                 <div id="formContainer"> 
                     <div class="formInputContainer">
@@ -67,6 +66,15 @@
                     </div>   
                 </div>
                 <button type="submit">Create</button>
+                <button value="cancel" formnovalidate>Cancel</button>
+            </form>
+        </dialog>
+
+        <dialog id="addToBoardDialog">
+            <form method="dialog">
+                <label for="nToBoard">How many?</label>
+                <input type="number" id="nToBoard" value="1" min="1">
+                <button type="submit">Add</button>
                 <button value="cancel" formnovalidate>Cancel</button>
             </form>
         </dialog>

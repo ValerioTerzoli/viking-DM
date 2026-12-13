@@ -155,6 +155,37 @@ const menu = (() => {
         folder.getMobs().forEach((mob) => {
             const liMob = document.createElement("li");
             liMob.textContent = mob.name;
+            
+            const btnContainer = document.createElement("div");
+            const edit = document.createElement("button");
+            edit.textContent = "E";
+            btnContainer.appendChild(edit);
+
+            const addToBoard = document.createElement("button");
+            addToBoard.textContent = "+";
+            btnContainer.appendChild(addToBoard);
+            addToBoard.addEventListener("click", () => {
+                addToBoardDialog.showModal();
+            });
+            document.getElementById("addToBoardDialog").addEventListener("close", (e) => {
+                if(e.target.returnValue === "cancel") return;
+                for(let i = 0;i < document.getElementById("nToBoard").valueAsNumber;i++) {
+                    board.printCard(mob);
+                }
+            });
+            
+            const delBtn = document.createElement("button");
+            delBtn.textContent = "X";
+            delBtn.addEventListener("click", () => {
+                if(confirm("Delete Mob?")){
+                    folder.getMobs().splice(folder.getMobs().findIndex(m => m === mob), 1);
+                    liMob.remove();
+                }
+            });
+            btnContainer.appendChild(delBtn);
+            
+
+            liMob.appendChild(btnContainer);
             appendTarget.appendChild(liMob);
         });
     };
@@ -206,9 +237,9 @@ const menu = (() => {
         });
         btnContainer.appendChild(edit);
 
-        const newMob = document.createElement("button");
-        newMob.textContent = "+";
-        newMob.addEventListener("click", () => {
+        const newMobBtn = document.createElement("button");
+        newMobBtn.textContent = "+";
+        newMobBtn.addEventListener("click", () => {
             newMobDialog.showModal();
         });
 
@@ -232,7 +263,7 @@ const menu = (() => {
             folder.addMob(mob);
             printMobs(folder, mobList);
         });
-        btnContainer.appendChild(newMob);
+        btnContainer.appendChild(newMobBtn);
 
         const delBtn = document.createElement("button");
         delBtn.textContent = "X";
