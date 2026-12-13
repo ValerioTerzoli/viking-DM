@@ -70,6 +70,7 @@ const board = (() => {
             const input = document.createElement("input");
             input.type = "number";
             input.classList.add("mobInput");
+            input.classList.add(string);
             input.value = mob[string];
             container.appendChild(input);
 
@@ -257,13 +258,13 @@ const menu = (() => {
         newMobBtn.textContent = "+";
         newMobBtn.addEventListener("click", () => {
             document.getElementById("mobName").value = "";
-            document.getElementById("hp").value = "";
-            document.getElementById("increm").value = "";
-            document.getElementById("armor").value = "";
-            document.getElementById("reflex").value = "";
-            document.getElementById("shield").value = "";
-            document.getElementById("shieldHp").value = "";
-            document.getElementById("dc").value = "";
+            document.getElementById("hp").value = 0;
+            document.getElementById("increm").value = 0;
+            document.getElementById("armor").value = 0;
+            document.getElementById("reflex").value = 0;
+            document.getElementById("shield").value = 0;
+            document.getElementById("shieldHp").value = 0;
+            document.getElementById("dc").value = 0;
             document.getElementById("color").value = "red";
             document.getElementById("mobText").value = "";
             newMobDialog.showModal();
@@ -302,7 +303,7 @@ const menu = (() => {
             colorPicker.addEventListener('change', updateSelectColor);
             document.getElementById("newMobDialog").addEventListener('open', updateSelectColor);
 
-            document.getElementById("newMobDialog").addEventListener("close", (e) => {
+            document.getElementById("submit").addEventListener("click", (e) => {
                 if(e.target.returnValue === "cancel") return;  // cancelled
                 const data = {
                     name: document.getElementById("mobName").value,
@@ -320,7 +321,11 @@ const menu = (() => {
                     Object.assign(editMob, data);
                     editMob = null;
                 } else {
-                    folder.addMob(mob);
+                    folder.addMob(createMob(
+                        data.name, data.text, data.hp, data.increm,
+                        data.armor, data.reflex, data.shield,
+                        data.shieldHp, data.dc, data.color
+                    ));
                 }
                 printMobs(folder, mobList);
             });
@@ -346,35 +351,111 @@ const menu = (() => {
         nameInput.focus();
     });
 
-    return {addFolder};
+    return {addFolder, getFolderArr: () => folderArr};
 })();
 
 
+const save = (() => {
+    const KEY = "battleTracker";
 
+    const saveAll = () => {
+        // --- Folders & mobs ---
+        const folders = menu.getFolderArr().map(f => ({
+            name: f.name,
+            mobs: f.getMobs().map(m => ({ ...m }))
+        }));
 
+        // --- Board state (current values on each card) ---
+        const cards = [...document.querySelectorAll("#board .card")].map(card => {
+            const getVal = (cls) => {
+                const el = card.querySelector(`.${cls}`);
+                return el ? el.value : null;
+            };
+            return {
+                name: getVal("name"),
+                text: getVal("text"),
+                hp: getVal("hp"),
+                increm: getVal("increm"),
+                armor: getVal("armor"),
+                reflex: getVal("reflex"),
+                shield: getVal("shield"),
+                shieldHp: getVal("shieldHp"),
+                dc: getVal("dc"),
+                stun: getVal("stun"),
+                bleed: getVal("bleed"),
+                burn: getVal("burn"),
+                fear: getVal("fear"),
+                knockdown: card.querySelector(".mobBtn")?.classList.contains("active") || false,
+                color: [...card.classList].find(c => c !== "card") || "red"
+            };
+        });
 
+        localStorage.setItem(KEY, JSON.stringify({ folders, cards }));
+    };
 
-const fold = createFolder("Squiberto");
-const knight = createMob("Fort", "Nite", 1, 1, 1, 1, 1, 1, 1, "red");
+    const loadAll = () => {
+        const raw = localStorage.getItem(KEY);
+        if (!raw) return;
+        const { folders, cards } = JSON.parse(raw);
 
-fold.addMob(knight);
+        // Rebuild folders
+        folders.forEach(f => {
+            const folder = createFolder(f.name);
+            f.mobs.forEach(m => folder.addMob(createMob(
+                m.name, m.text, m.hp, m.increm, m.armor,
+                m.reflex, m.shield, m.shieldHp, m.dc, m.color
+            )));
+            menu.addFolder(folder);
+        });
 
-menu.addFolder(fold);
+        // Rebuild board
+        document.getElementById("board").replaceChildren();
+        cards.forEach(c => {
+            // Find the matching mob from folders
+            let mob = null;
+            for (const f of folders) {
+                mob = f.mobs.find(m => m.name === c.name);
+                if (mob) break;
+            }
+            if (!mob) return;
 
-board.printCard(knight);
-board.printCard(knight);
-board.printCard(knight);
-board.printCard(knight);
-board.printCard(knight);
-board.printCard(knight);
-board.printCard(knight);
-board.printCard(knight);
-board.printCard(knight);
-board.printCard(knight);
-board.printCard(knight);
-board.printCard(knight);
-board.printCard(knight);
-board.printCard(knight);
-board.printCard(knight);
-board.printCard(knight);
+            // Print the card, then override with saved values
+            board.printCard(mob);
+            const card = document.querySelector("#board .card:last-child");
+
+            const setVal = (cls, val) => {
+                const el = card.querySelector(`.${cls}`);
+                if (el && val !== null) el.value = val;
+            };
+            setVal("hp", c.hp);
+            setVal("increm", c.increm);
+            setVal("armor", c.armor);
+            setVal("reflex", c.reflex);
+            setVal("shield", c.shield);
+            setVal("shieldHp", c.shieldHp);
+            setVal("dc", c.dc);
+            setVal("stun", c.stun);
+            setVal("bleed", c.bleed);
+            setVal("burn", c.burn);
+            setVal("fear", c.fear);
+            if (c.knockdown) card.querySelector(".mobBtn").classList.add("active");
+        });
+    };
+
+    // Auto-save on any input change (debounced)
+    let timer;
+    document.addEventListener("input", () => {
+        clearTimeout(timer);
+        timer = setTimeout(saveAll, 500);
+    });
+    document.addEventListener("click", () => {
+        clearTimeout(timer);
+        timer = setTimeout(saveAll, 500);
+    });
+
+    return { saveAll, loadAll };
+})();   
+
+save.loadAll();
+
 
