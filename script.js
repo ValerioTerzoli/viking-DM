@@ -211,6 +211,15 @@ const menu = (() => {
         newMob.addEventListener("click", () => {
             newMobDialog.showModal();
         });
+
+        const colorPicker = document.getElementById('color');
+        function updateSelectColor() {
+            colorPicker.className = colorPicker.options[colorPicker.selectedIndex].className;
+        }
+        updateSelectColor();
+        colorPicker.addEventListener('change', updateSelectColor);
+        document.getElementById("newMobDialog").addEventListener('open', updateSelectColor);
+
         document.getElementById("newMobDialog").addEventListener("close", (e) => {
             if(e.target.returnValue === "cancel") return;  // cancelled
             const d = new FormData(e.target.querySelector("form"));
