@@ -8,6 +8,11 @@ function createMob(name, text, hp, increm, armor, reflex, shield, shieldHp, dc, 
 }
 
 const board = (() => {
+    
+    document.getElementById("clearBtn").addEventListener("click", () => {
+        if(confirm("Clear board?")) document.getElementById("board").replaceChildren();
+    });
+    
     const printCard = (mob) => {
         const card = document.createElement("div");
         card.classList.add("card");

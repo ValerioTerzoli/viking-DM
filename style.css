@@ -97,6 +97,10 @@ h1, h2, h3, h4, h5, h6 {
 
 body {
   font-family: 'Philosopher', sans-serif;
+  overflow: hidden;
+}
+
+#allContainer {
   display: flex;
   justify-content: space-between;
   width: 100vw;
@@ -246,7 +250,7 @@ input[type=number].mobInput {
 .mobInput,
 .mobBtn,
 .delBtn {
-  width: 65%;
+  width: 50%;
   background-color: var(--menu-grey);
   border: 0;
   border-radius: 10px;
