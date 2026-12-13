@@ -151,7 +151,8 @@ dialog {
 
 .formInputContainer input,
 .formInputContainer textarea,
-#color {
+#color,
+#nToBoard {
   background-color: var(--light-grey);
   border: 0;
   border-radius: 10px;

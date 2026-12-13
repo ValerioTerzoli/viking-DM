@@ -149,7 +149,8 @@ function createFolder(name) {
     return {name, getMobs, addMob};
 }
 
-const menu = (() => {    
+const menu = (() => {
+    let editMob = null;
     const printMobs = (folder, appendTarget) => {
         appendTarget.replaceChildren();
         folder.getMobs().forEach((mob) => {
@@ -159,6 +160,20 @@ const menu = (() => {
             const btnContainer = document.createElement("div");
             const edit = document.createElement("button");
             edit.textContent = "E";
+            edit.addEventListener("click", () => {
+                document.getElementById("mobName").value = mob.name;
+                document.getElementById("hp").value = mob.hp;
+                document.getElementById("increm").value = mob.increm;
+                document.getElementById("armor").value = mob.armor;
+                document.getElementById("reflex").value = mob.reflex;
+                document.getElementById("shield").value = mob.shield;
+                document.getElementById("shieldHp").value = mob.shieldHp;
+                document.getElementById("dc").value = mob.dc;
+                document.getElementById("color").value = mob.color;
+                document.getElementById("mobText").value = mob.text;
+                newMobDialog.showModal();
+                editMob = mob;
+            });
             btnContainer.appendChild(edit);
 
             const addToBoard = document.createElement("button");
@@ -243,26 +258,6 @@ const menu = (() => {
             newMobDialog.showModal();
         });
 
-        const colorPicker = document.getElementById('color');
-        function updateSelectColor() {
-            colorPicker.className = colorPicker.options[colorPicker.selectedIndex].className;
-        }
-        updateSelectColor();
-        colorPicker.addEventListener('change', updateSelectColor);
-        document.getElementById("newMobDialog").addEventListener('open', updateSelectColor);
-
-        document.getElementById("newMobDialog").addEventListener("close", (e) => {
-            if(e.target.returnValue === "cancel") return;  // cancelled
-            const d = new FormData(e.target.querySelector("form"));
-            const mob = createMob(
-                d.get("mobName"), d.get("mobText"),
-                +d.get("hp"), +d.get("increm"), +d.get("armor"),
-                +d.get("reflex"), +d.get("shield"), +d.get("shieldHp"),
-                +d.get("dc"), d.get("color")
-            );
-            folder.addMob(mob);
-            printMobs(folder, mobList);
-        });
         btnContainer.appendChild(newMobBtn);
 
         const delBtn = document.createElement("button");
@@ -284,6 +279,41 @@ const menu = (() => {
         
         li.appendChild(detail);
         document.getElementById("ulFolder").appendChild(li);
+
+
+        ///dialog
+        (() => {
+            const colorPicker = document.getElementById('color');
+            function updateSelectColor() {
+                colorPicker.className = colorPicker.options[colorPicker.selectedIndex].className;
+            }
+            updateSelectColor();
+            colorPicker.addEventListener('change', updateSelectColor);
+            document.getElementById("newMobDialog").addEventListener('open', updateSelectColor);
+
+            document.getElementById("newMobDialog").addEventListener("close", (e) => {
+                if(e.target.returnValue === "cancel") return;  // cancelled
+                const data = {
+                    name: document.getElementById("mobName").value,
+                    hp: +document.getElementById("hp").value,
+                    increm: +document.getElementById("increm").value,
+                    armor: +document.getElementById("armor").value,
+                    reflex: +document.getElementById("reflex").value,
+                    shield: +document.getElementById("shield").value,
+                    shieldHp: +document.getElementById("shieldHp").value,
+                    dc: +document.getElementById("dc").value,
+                    color: document.getElementById("color").value,
+                    text: document.getElementById("mobText").value,
+                };
+                if (editMob) {
+                    Object.assign(editMob, data);
+                    editMob = null;
+                } else {
+                    folder.addMob(mob);
+                }
+                printMobs(folder, mobList);
+            });
+        })();
     }    
 
     let folderArr = [];
