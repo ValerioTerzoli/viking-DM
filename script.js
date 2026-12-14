@@ -1,10 +1,10 @@
-function createMob(name, text, hp, increm, armor, reflex, shield, shieldHp, dc, color) {
+function createMob(name, text, hp, increm, armor, reflex, shield, shieldHp, dc, color, id = crypto.randomUUID()) {
     let stun = 0;
     let bleed = 0;
     let burn = 0;
     let fear = 0;
     let knockdown = false;
-    return {name, text, hp, increm, armor, reflex, shield, shieldHp, dc, stun, bleed, burn, fear, knockdown, color};
+    return {name, text, hp, increm, armor, reflex, shield, shieldHp, dc, stun, bleed, burn, fear, knockdown, color, id};
 }
 
 const board = (() => {
@@ -16,7 +16,8 @@ const board = (() => {
     const printCard = (mob) => {
         const card = document.createElement("div");
         card.classList.add("card");
-        
+        card.dataset.id = mob.id;
+
         const name = document.createElement("textarea");
         name.classList.add("name");
         name.textContent = mob.name;
@@ -395,6 +396,7 @@ const save = (() => {
                 return el ? el.value : null;
             };
             return {
+                id: card.dataset.id,
                 name: getVal("name"),
                 text: getVal("text"),
                 hp: getVal("hp"),
@@ -426,7 +428,7 @@ const save = (() => {
             const folder = createFolder(f.name);
             f.mobs.forEach(m => folder.addMob(createMob(
                 m.name, m.text, m.hp, m.increm, m.armor,
-                m.reflex, m.shield, m.shieldHp, m.dc, m.color
+                m.reflex, m.shield, m.shieldHp, m.dc, m.color, m.id
             )));
             menu.addFolder(folder);
         });
@@ -437,7 +439,7 @@ const save = (() => {
             // Find the matching mob from folders
             let mob = null;
             for (const f of folders) {
-                mob = f.mobs.find(m => m.name === c.name);
+                mob = f.mobs.find(m => m.id === c.id);
                 if (mob) break;
             }
             if (!mob) return;
@@ -450,6 +452,8 @@ const save = (() => {
                 const el = card.querySelector(`.${cls}`);
                 if (el && val !== null) el.value = val;
             };
+            setVal("name", c.name);
+            setVal("text", c.text);
             setVal("hp", c.hp);
             setVal("increm", c.increm);
             setVal("armor", c.armor);
