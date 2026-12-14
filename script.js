@@ -176,6 +176,8 @@ const menu = (() => {
             const edit = document.createElement("button");
             edit.textContent = "E";
             edit.addEventListener("click", () => {
+                currentFolder = folder;
+                currentMobList = mobList;
                 document.getElementById("mobName").value = mob.name;
                 document.getElementById("hp").value = mob.hp;
                 document.getElementById("increm").value = mob.increm;
@@ -186,6 +188,7 @@ const menu = (() => {
                 document.getElementById("dc").value = mob.dc;
                 document.getElementById("color").value = mob.color;
                 document.getElementById("mobText").value = mob.text;
+                dialog.updateSelectColor();
                 newMobDialog.showModal();
                 editMob = mob;
             });
@@ -219,14 +222,13 @@ const menu = (() => {
     let currentFolder = null;
     let currentMobList = null;
 
-    (() => {
+    const dialog = (() => {
         const colorPicker = document.getElementById('color');
-        function updateSelectColor() {
+        const updateSelectColor = () => {
             colorPicker.className = colorPicker.options[colorPicker.selectedIndex].className;
         }
         updateSelectColor();
         colorPicker.addEventListener('change', updateSelectColor);
-        document.getElementById("newMobDialog").addEventListener('open', updateSelectColor);
 
         document.getElementById("submit").addEventListener("click", (e) => {
             if(e.target.returnValue === "cancel") return;  // cancelled
@@ -254,6 +256,8 @@ const menu = (() => {
             }
             printMobs(currentFolder, currentMobList);
         });
+
+        return {updateSelectColor};
     })();
 
 
@@ -307,6 +311,8 @@ const menu = (() => {
         const newMobBtn = document.createElement("button");
         newMobBtn.textContent = "+";
         newMobBtn.addEventListener("click", () => {
+            currentFolder = folder;
+            currentMobList = mobList;
             document.getElementById("mobName").value = "";
             document.getElementById("hp").value = 0;
             document.getElementById("increm").value = 0;
@@ -317,6 +323,7 @@ const menu = (() => {
             document.getElementById("dc").value = 0;
             document.getElementById("color").value = "red";
             document.getElementById("mobText").value = "";
+            dialog.updateSelectColor();
             newMobDialog.showModal();
         });
 
@@ -339,8 +346,6 @@ const menu = (() => {
         printMobs(folder, mobList);
         detail.appendChild(mobList);
         
-        currentFolder = folder;
-        currentMobList = mobList;
 
         li.appendChild(detail);
         document.getElementById("ulFolder").appendChild(li);
