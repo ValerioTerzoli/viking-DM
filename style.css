@@ -65,6 +65,7 @@ h1, h2, h3, h4, h5, h6 {
 
 :root {
   --bg-grey: rgb(106, 106, 106);
+  --header-grey: rgb(64, 64, 64);
   --menu-grey: rgb(122, 122, 122);
   --light-grey: rgb(174, 174, 174);
   --color-change: rgb(255, 125, 124);
@@ -102,7 +103,7 @@ body {
 
 header {
   font-family: 'Megrim', sans-serif;
-  background-color: rgb(64, 64, 64);
+  background-color: var(--header-grey);
 }
 
 #allContainer {
@@ -114,7 +115,7 @@ header {
 
 #menu {
   flex: 0 0 auto;
-  width: 12%;
+  width: 18%;
   background-color: var(--menu-grey);
   padding: 15px;
 }
@@ -126,19 +127,32 @@ ul {
 }
 
 .ulMobs {
-  list-style-type: disc;
-  margin: 0 0 0 10px;
   padding: 0 0 0 10px;
 }
 
-summary {
-  display: flex;
-  justify-content: space-between;
-}
-
+summary,
 .liMob {
   display: flex;
   justify-content: space-between;
+  border: 2px solid var(--header-grey);
+  border-radius: 10px;
+  box-shadow: inset 2px 2px 3px rgba(0, 0, 0, 0.5);
+  padding: 0 5px;
+}
+
+summary {
+  font-size: 1.3rem;
+  font-weight: bold;
+}
+
+.liMob {
+  border-color: var(--color-change);
+  margin: 3px 0;
+}
+
+.menuBtnContainer > button {
+  padding: 0 2px;
+  background-color: var(--light-grey);
 }
 
 dialog {
@@ -200,7 +214,7 @@ dialog {
   overflow-y: auto;
   flex: 1;
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(18%, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(20%, 1fr));
   gap: 5px;
   padding: 5px;
   background-color: var(--bg-grey);
@@ -255,7 +269,7 @@ input[type=number].mobInput {
 .mobInput,
 .mobBtn,
 .delBtn {
-  width: 50%;
+  width: 55%;
   background-color: var(--menu-grey);
   border: 0;
   border-radius: 10px;

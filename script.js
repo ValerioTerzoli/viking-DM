@@ -171,8 +171,10 @@ const menu = (() => {
             const liMob = document.createElement("li");
             liMob.textContent = mob.name;
             liMob.classList.add("liMob");
+            liMob.classList.add(`${mob.color}`);
             
             const btnContainer = document.createElement("div");
+            btnContainer.classList.add("menuBtnContainer");
             const edit = document.createElement("button");
             edit.textContent = "E";
             edit.addEventListener("click", () => {
@@ -275,6 +277,7 @@ const menu = (() => {
         detail.appendChild(summary);
 
         const btnContainer = document.createElement("div");
+        btnContainer.classList.add("menuBtnContainer");
         const edit = document.createElement("button");
         edit.textContent = "E";
         edit.addEventListener("click", () => {
