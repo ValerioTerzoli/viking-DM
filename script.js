@@ -7,6 +7,34 @@ function createMob(name, text, hp, increm, armor, reflex, shield, shieldHp, dc, 
     return {name, text, hp, increm, armor, reflex, shield, shieldHp, dc, stun, bleed, burn, fear, knockdown, color, id};
 }
 
+(() => {
+    let status = ["stun", "bleed", "burn", "fear"];
+    
+    status.forEach((string) => {
+        document.getElementById(`${string}UpdateStatus`).addEventListener("click", () => {
+            if(confirm(`Update ${string}?`)) {
+                document.querySelectorAll(`.card .${string}`).forEach(input => {
+                    if(input.valueAsNumber > 0) input.dispatchEvent(new CustomEvent(`update${string}`));
+                });
+            }
+        });
+    });
+
+    document.getElementById("updateStatusBtn").addEventListener("click", () => {
+        if(confirm("Update all status?")) {
+            status.forEach((string) => {
+                document.querySelectorAll(`.card .${string}`).forEach(input => {
+                    if(input.valueAsNumber > 0) input.dispatchEvent(new CustomEvent(`update${string}`));
+                });
+            });
+        }
+    });
+    
+
+
+})();
+
+
 const board = (() => {
     
     document.getElementById("clearBtn").addEventListener("click", () => {
