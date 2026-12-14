@@ -179,7 +179,7 @@ const menu = (() => {
             edit.textContent = "E";
             edit.addEventListener("click", () => {
                 currentFolder = folder;
-                currentMobList = mobList;
+                currentMobList = appendTarget;
                 document.getElementById("mobName").value = mob.name;
                 document.getElementById("hp").value = mob.hp;
                 document.getElementById("increm").value = mob.increm;
