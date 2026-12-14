@@ -4,11 +4,325 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>&#127955 Pongers | DM</title>
-    <link rel="stylesheet" href="style.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Philosopher:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
     <script src="script.js" defer></script>
+    <style>
+        /* 1. Use a more-intuitive box-sizing model */
+        *, *::before, *::after {
+        box-sizing: border-box;
+        }
+
+        /* 2. Remove default margin */
+        *:not(dialog) {
+        margin: 0;
+        }
+
+        /* 3. Enable keyword animations */
+        @media (prefers-reduced-motion: no-preference) {
+        html {
+            interpolate-size: allow-keywords;
+        }
+        }
+
+        body {
+        /* 4. Increase line-height */
+        line-height: 1.5;
+        /* 5. Improve text rendering */
+        -webkit-font-smoothing: antialiased;
+        }
+
+        /* 6. Improve media defaults */
+        img, picture, video, canvas, svg {
+        display: block;
+        max-width: 100%;
+        }
+
+        /* 7. Inherit fonts for form controls */
+        input, button, textarea, select {
+        font: inherit;
+        }
+
+        /* 8. Avoid text overflows */
+        p, h1, h2, h3, h4, h5, h6 {
+        overflow-wrap: break-word;
+        }
+
+        /* 9. Improve line wrapping */
+        p {
+        text-wrap: pretty;
+        }
+        h1, h2, h3, h4, h5, h6 {
+        text-wrap: balance;
+        }
+
+        /*
+        10. Create a root stacking context
+        */
+        #root, #__next {
+        isolation: isolate;
+        }
+
+
+        /*///////////////////////////////////////////////////////////////////////////////*/
+        @font-face {
+        font-family: 'Megrim';
+        font-style: normal;
+        font-weight: 400;
+        font-display: swap;
+        src: url('https://cdn.jsdelivr.net/fontsource/fonts/megrim@5.3.0/latin-400-normal.woff2') format('woff2');
+        }
+
+        :root {
+        --bg-grey: rgb(106, 106, 106);
+        --header-grey: rgb(64, 64, 64);
+        --menu-grey: rgb(122, 122, 122);
+        --light-grey: rgb(174, 174, 174);
+        --color-change: rgb(255, 125, 124);
+        --red: rgb(255, 125, 124);
+        --blue: rgb(125, 125, 255);
+        --purple: rgb(128, 65, 128);
+        --yellow: rgb(255, 255, 122);
+        --green: rgb(65, 131, 65);
+        }
+
+        .red {
+        --color-change: var(--red);
+        }
+
+        .blue {
+        --color-change: var(--blue);
+        }
+
+        .purple {
+        --color-change: var(--purple);
+        }
+
+        .yellow {
+        --color-change: var(--yellow);
+        }
+
+        .green {
+        --color-change: var(--green);
+        }
+
+        body {
+        font-family: 'Philosopher', sans-serif;
+        overflow: hidden;
+        }
+
+        header {
+        font-family: 'Megrim', sans-serif;
+        background-color: var(--header-grey);
+        }
+
+        #allContainer {
+        display: flex;
+        justify-content: space-between;
+        width: 100vw;
+        height: 100vh;
+        }
+
+        #menu {
+        flex: 0 0 auto;
+        width: 18%;
+        background-color: var(--menu-grey);
+        padding: 15px;
+        }
+
+        ul {
+        list-style-type: none;
+        padding: 0;
+        margin: 0;
+        }
+
+        .ulMobs {
+        padding: 0 0 0 10px;
+        }
+
+        summary,
+        .liMob {
+        display: flex;
+        justify-content: space-between;
+        border: 2px solid var(--header-grey);
+        border-radius: 10px;
+        box-shadow: inset 2px 2px 3px rgba(0, 0, 0, 0.5);
+        padding: 0 5px;
+        }
+
+        summary {
+        font-size: 1.3rem;
+        font-weight: bold;
+        }
+
+        .liMob {
+        border-color: var(--color-change);
+        margin: 3px 0;
+        }
+
+        .menuBtnContainer > button {
+        padding: 0 2px;
+        background-color: var(--light-grey);
+        }
+
+        dialog {
+        background-color: var(--menu-grey);
+        border: 3px solid rgba(0, 0, 0, 0.459);
+        border-radius: 15px;
+        padding: 20px;
+        }
+
+        #formContainer {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 10px;
+        padding: 10px;
+        text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.5);
+        }
+
+        .formInputContainer {
+        display: flex;
+        flex-direction: column;
+        }
+
+        .formInputContainer input,
+        .formInputContainer textarea,
+        #color,
+        #nToBoard {
+        background-color: var(--light-grey);
+        border: 0;
+        border-radius: 10px;
+        padding: 5px 0 5px 10px;
+        }
+
+        #color,
+        #color option {
+        background-color: var(--color-change);
+        height: 100%;
+        }
+
+        .formInputContainer textarea {
+        resize: none;
+        field-sizing: content;
+        width: 100%;
+        height: 20rem;
+        }
+
+        .formInputContainer:last-child {
+        grid-row: 4 / span 2;
+        grid-column: 1 / span 3;
+        }
+
+
+
+
+
+
+        #board {
+        min-height: 0;
+        max-height: 100%;
+        overflow-y: auto;
+        flex: 1;
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(20%, 1fr));
+        gap: 5px;
+        padding: 5px;
+        background-color: var(--bg-grey);
+        }
+
+        .card {
+        text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.5);  
+        height: fit-content;
+        background-color: var(--light-grey);
+        display: grid;
+        grid-template-columns: repeat(5, 1fr);
+        gap: 2px;
+        padding: 10px;
+        border: 5px solid var(--color-change);
+        border-radius: 15px;
+        }
+
+        .card > * {
+        min-width: 0;
+        }
+
+        .text,
+        .name {
+        resize: none;
+        width: 100%;
+        background-color: transparent;
+        border-radius: 10px;
+        }
+
+        .name {
+        grid-column: 1 / span 3;
+        height: 40px;
+        font-size: 1.3rem;
+        font-weight: bold;
+        font-family: 'Megrim', sans-serif;
+        }
+
+        .text {
+        grid-row: 2 / span 3;
+        grid-column: 1/ span 3;
+        field-sizing: content;
+        }
+
+        .inputContainer {
+        text-align: center;
+        }
+
+        input[type=number].mobInput {
+        padding: 0 0 0 5px;
+        }
+
+        .mobInput,
+        .mobBtn,
+        .delBtn {
+        width: 55%;
+        background-color: var(--menu-grey);
+        border: 0;
+        border-radius: 10px;
+        font-size: 0.9rem;
+        margin: 0 auto;
+        }
+
+        .mobBtn {
+        background-color: var(--light-grey);
+        border: 2px solid var(--bg-grey);
+        width: fit-content;
+        }
+
+        .active {
+        background-color: var(--bg-grey);
+        }
+
+        .delBtn {
+        width: fit-content;
+        height: fit-content;
+        padding: 5px 10px;
+        margin: 5px auto;
+        }
+
+        img {
+        width: 80%;
+        margin: 0 auto;
+        }
+
+        .inputContainer > p {
+        display: inline;
+        }
+
+        input[type="number"] {
+        appearance: textfield; /* hides spinner by default */
+        }
+
+        input[type="number"]:hover,
+        input[type="number"]:focus {
+        appearance: auto;
+        }
+    </style>
 </head>
 <body>
     <header>
