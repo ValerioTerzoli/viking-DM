@@ -467,14 +467,27 @@ const save = (() => {
 
     // Auto-save on any input change (debounced)
     let timer;
-    document.addEventListener("input", () => {
+
+    const scheduleSave = () => {
         clearTimeout(timer);
         timer = setTimeout(saveAll, 500);
-    });
-    document.addEventListener("click", () => {
+    };
+
+    const flushSave = () => {
         clearTimeout(timer);
-        timer = setTimeout(saveAll, 500);
+        saveAll();
+    };
+
+    document.addEventListener("input", scheduleSave);
+    document.addEventListener("click", scheduleSave);
+
+    // Last reliable chance to save before the page is gone
+    document.addEventListener("visibilitychange", () => {
+        if (document.visibilityState === "hidden") flushSave();
     });
+
+    // Catches edge cases where visibilitychange doesn't fire
+    window.addEventListener("pagehide", flushSave);
 
     return { saveAll, loadAll };
 })();   
