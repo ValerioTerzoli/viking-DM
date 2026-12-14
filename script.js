@@ -157,6 +157,14 @@ function createFolder(name) {
 
 const menu = (() => {
     let editMob = null;
+    let pendingMob = null;
+
+    document.getElementById("addToBoardDialog").addEventListener("close", (e) => {
+        if (e.target.returnValue === "cancel") return;
+        for (let i = 0; i < document.getElementById("nToBoard").valueAsNumber; i++) board.printCard(pendingMob);
+        pendingMob = null;
+    });
+
     const printMobs = (folder, appendTarget) => {
         appendTarget.replaceChildren();
         folder.getMobs().forEach((mob) => {
@@ -187,13 +195,8 @@ const menu = (() => {
             addToBoard.textContent = "+";
             btnContainer.appendChild(addToBoard);
             addToBoard.addEventListener("click", () => {
+                pendingMob = mob;
                 addToBoardDialog.showModal();
-            });
-            document.getElementById("addToBoardDialog").addEventListener("close", (e) => {
-                if(e.target.returnValue === "cancel") return;
-                for(let i = 0;i < document.getElementById("nToBoard").valueAsNumber;i++) {
-                    board.printCard(mob);
-                }
             });
             
             const delBtn = document.createElement("button");
@@ -212,6 +215,48 @@ const menu = (() => {
         });
     };
     
+    ///dialog
+    let currentFolder = null;
+    let currentMobList = null;
+
+    (() => {
+        const colorPicker = document.getElementById('color');
+        function updateSelectColor() {
+            colorPicker.className = colorPicker.options[colorPicker.selectedIndex].className;
+        }
+        updateSelectColor();
+        colorPicker.addEventListener('change', updateSelectColor);
+        document.getElementById("newMobDialog").addEventListener('open', updateSelectColor);
+
+        document.getElementById("submit").addEventListener("click", (e) => {
+            if(e.target.returnValue === "cancel") return;  // cancelled
+            const data = {
+                name: document.getElementById("mobName").value,
+                hp: +document.getElementById("hp").value,
+                increm: +document.getElementById("increm").value,
+                armor: +document.getElementById("armor").value,
+                reflex: +document.getElementById("reflex").value,
+                shield: +document.getElementById("shield").value,
+                shieldHp: +document.getElementById("shieldHp").value,
+                dc: +document.getElementById("dc").value,
+                color: document.getElementById("color").value,
+                text: document.getElementById("mobText").value,
+            };
+            if (editMob) {
+                Object.assign(editMob, data);
+                editMob = null;
+            } else {
+                currentFolder.addMob(createMob(
+                    data.name, data.text, data.hp, data.increm,
+                    data.armor, data.reflex, data.shield,
+                    data.shieldHp, data.dc, data.color
+                ));
+            }
+            printMobs(currentFolder, currentMobList);
+        });
+    })();
+
+
     const addFolder = (folder) => {
         folderArr.push(folder);
 
@@ -294,47 +339,12 @@ const menu = (() => {
         printMobs(folder, mobList);
         detail.appendChild(mobList);
         
+        currentFolder = folder;
+        currentMobList = mobList;
+
         li.appendChild(detail);
         document.getElementById("ulFolder").appendChild(li);
 
-
-        ///dialog
-        (() => {
-            const colorPicker = document.getElementById('color');
-            function updateSelectColor() {
-                colorPicker.className = colorPicker.options[colorPicker.selectedIndex].className;
-            }
-            updateSelectColor();
-            colorPicker.addEventListener('change', updateSelectColor);
-            document.getElementById("newMobDialog").addEventListener('open', updateSelectColor);
-
-            document.getElementById("submit").addEventListener("click", (e) => {
-                if(e.target.returnValue === "cancel") return;  // cancelled
-                const data = {
-                    name: document.getElementById("mobName").value,
-                    hp: +document.getElementById("hp").value,
-                    increm: +document.getElementById("increm").value,
-                    armor: +document.getElementById("armor").value,
-                    reflex: +document.getElementById("reflex").value,
-                    shield: +document.getElementById("shield").value,
-                    shieldHp: +document.getElementById("shieldHp").value,
-                    dc: +document.getElementById("dc").value,
-                    color: document.getElementById("color").value,
-                    text: document.getElementById("mobText").value,
-                };
-                if (editMob) {
-                    Object.assign(editMob, data);
-                    editMob = null;
-                } else {
-                    folder.addMob(createMob(
-                        data.name, data.text, data.hp, data.increm,
-                        data.armor, data.reflex, data.shield,
-                        data.shieldHp, data.dc, data.color
-                    ));
-                }
-                printMobs(folder, mobList);
-            });
-        })();
     }    
 
     let folderArr = [];
