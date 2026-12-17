@@ -46,13 +46,10 @@ h1, h2, h3, h4, h5, h6 {
   text-wrap: balance;
 }
 
-/*
-  10. Create a root stacking context
-*/
+/* 10. Create a root stacking context */
 #root, #__next {
   isolation: isolate;
 }
-
 
 /*///////////////////////////////////////////////////////////////////////////////*/
 @font-face {
@@ -64,10 +61,24 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 :root {
-  --bg-grey: rgb(106, 106, 106);
-  --header-grey: rgb(64, 64, 64);
-  --menu-grey: rgb(122, 122, 122);
-  --light-grey: rgb(174, 174, 174);
+  --bg-header: rgb(64, 64, 64);
+  --bg-sheet: rgb(106, 106, 106);
+  --bg-roller: rgb(122, 122, 122);
+  --bg-textarea: rgb(128, 128, 128);
+  --bg-stat-band: rgb(174, 174, 174);
+  --bg-stat-middle: rgb(162, 162, 162);
+  --bg-input: rgb(174, 174, 174);
+
+  --ink-dark: rgb(20, 20, 20);
+  --ink-light: rgb(245, 245, 245);
+  --border-dark: rgba(0, 0, 0, 0.65);
+  --border-subtle: rgba(0, 0, 0, 0.25);
+
+  --hover-fill: rgba(0, 0, 0, 0.22);
+  --active-fill: rgba(24, 24, 24, 0.82);
+  --btn-active-bg: rgb(74, 74, 74);
+  --btn-active-text: rgb(225, 225, 225);
+
   --color-change: rgb(255, 125, 124);
   --red: rgb(255, 125, 124);
   --blue: rgb(125, 125, 255);
@@ -76,48 +87,21 @@ h1, h2, h3, h4, h5, h6 {
   --green: rgb(65, 131, 65);
 }
 
-.red {
-  --color-change: var(--red);
-}
-
-.blue {
-  --color-change: var(--blue);
-}
-
-.purple {
-  --color-change: var(--purple);
-}
-
-.yellow {
-  --color-change: var(--yellow);
-}
-
-.green {
-  --color-change: var(--green);
-}
+.red { --color-change: var(--red); }
+.blue { --color-change: var(--blue); }
+.purple { --color-change: var(--purple); }
+.yellow { --color-change: var(--yellow); }
+.green { --color-change: var(--green); }
 
 body {
-  font-family: 'Philosopher', sans-serif;
-  overflow: hidden;
-}
-
-header {
   font-family: 'Megrim', sans-serif;
-  background-color: var(--header-grey);
-}
-
-#allContainer {
-  display: flex;
-  justify-content: space-between;
-  width: 100vw;
+  color: var(--ink-dark);
+  background-color: var(--bg-sheet);
+  display: grid;
+  grid-template-rows: auto 1fr;
   height: 100vh;
-}
-
-#menu {
-  flex: 0 0 auto;
-  width: 18%;
-  background-color: var(--menu-grey);
-  padding: 15px;
+  overflow: hidden;
+  letter-spacing: 0.03em;
 }
 
 ul {
@@ -126,110 +110,85 @@ ul {
   margin: 0;
 }
 
-.ulMobs {
-  padding: 0 0 0 10px;
+/* --- Custom Scrollbars --- */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: rgba(0, 0, 0, 0.15);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--bg-header);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgb(42, 42, 42);
 }
 
-summary,
-.liMob {
+/* --- Header --- */
+header {
   display: flex;
-  justify-content: space-between;
-  border: 2px solid var(--header-grey);
-  border-radius: 10px;
-  box-shadow: inset 2px 2px 3px rgba(0, 0, 0, 0.5);
-  padding: 0 5px;
+  flex-wrap: wrap;
+  align-items: center;
+  background-color: var(--bg-header);
+  border-bottom: 1px solid var(--border-dark);
+  z-index: 10;
 }
 
-summary {
-  font-size: 1.3rem;
+header button {
+  color: var(--ink-light);
+  background-color: transparent;
+  border: none;
+  border-right: 1px solid rgba(255, 255, 255, 0.35);
+  padding: 14px 24px;
+  font-family: 'Megrim', sans-serif;
   font-weight: bold;
+  letter-spacing: 0.03em;
+  cursor: pointer;
+  transition: background-color 0.18s ease, color 0.18s ease;
 }
 
-.liMob {
-  border-color: var(--color-change);
-  margin: 3px 0;
+header button:hover {
+  background-color: rgb(48, 48, 48);
 }
 
-.menuBtnContainer > button {
-  padding: 0 2px;
-  background-color: var(--light-grey);
+header button:active {
+  background-color: rgb(36, 36, 36);
 }
 
-dialog {
-  background-color: var(--menu-grey);
-  border: 3px solid rgba(0, 0, 0, 0.459);
-  border-radius: 15px;
-  padding: 20px;
-}
-
-#formContainer {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 10px;
-  padding: 10px;
-  text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.5);
-}
-
-.formInputContainer {
+/* --- Main Layout --- */
+#allContainer {
   display: flex;
-  flex-direction: column;
-}
-
-.formInputContainer input,
-.formInputContainer textarea,
-#color,
-#nToBoard {
-  background-color: var(--light-grey);
-  border: 0;
-  border-radius: 10px;
-  padding: 5px 0 5px 10px;
-}
-
-#color,
-#color option {
-  background-color: var(--color-change);
+  width: 100%;
+  min-height: 0;
   height: 100%;
 }
 
-.formInputContainer textarea {
-  resize: none;
-  field-sizing: content;
-  width: 100%;
-  height: 20rem;
-}
-
-.formInputContainer:last-child {
-  grid-row: 4 / span 2;
-  grid-column: 1 / span 3;
-}
-
-
-
-
-
-
+/* --- Board (Left Panel) --- */
 #board {
   min-height: 0;
-  max-height: 100%;
+  height: 100%;
   overflow-y: auto;
   flex: 1;
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(20%, 1fr));
-  gap: 5px;
-  padding: 5px;
-  background-color: var(--bg-grey);
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  align-content: start;
+  gap: 10px;
+  padding: 14px;
+  background-color: var(--bg-sheet);
 }
 
+/* --- Mob Cards --- */
 .card {
-  text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.5);  
   height: fit-content;
-  background-color: var(--light-grey);
+  background-color: var(--bg-stat-band);
   display: grid;
   grid-template-columns: repeat(5, 1fr);
   gap: 2px;
   padding: 10px;
-  border: 5px solid var(--color-change);
-  border-radius: 15px;
+  border: 1px solid var(--border-dark);
+  border-left: 5px solid var(--color-change);
 }
 
 .card > * {
@@ -240,74 +199,356 @@ dialog {
 .name {
   resize: none;
   width: 100%;
-  background-color: transparent;
-  border-radius: 10px;
+  background-color: rgba(255, 255, 255, 0.12);
+  color: var(--ink-dark);
+  border: 1px solid var(--border-subtle);
+  padding: 6px 8px;
+  transition: background-color 0.18s ease, border-color 0.18s ease;
+}
+
+.text:focus,
+.name:focus {
+  outline: none;
+  background-color: rgba(255, 255, 255, 0.25);
+  border-color: var(--ink-dark);
 }
 
 .name {
   grid-column: 1 / span 3;
-  height: 40px;
-  font-size: 1.3rem;
+  height: 90%;
+  font-size: 1.25rem;
   font-weight: bold;
   font-family: 'Megrim', sans-serif;
 }
 
 .text {
   grid-row: 2 / span 3;
-  grid-column: 1/ span 3;
+  grid-column: 1 / span 3;
   field-sizing: content;
+  min-height: 90px;
+  font-family: 'Philosopher', sans-serif;
+  font-size: 0.95rem;
+  line-height: 1.4;
 }
 
 .inputContainer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
   text-align: center;
+  gap: 2px;
 }
 
-input[type=number].mobInput {
-  padding: 0 0 0 5px;
+.inputContainer h6 {
+  font-size: 0.72rem;
+  font-weight: bold;
+  letter-spacing: 0.04em;
+}
+
+.inputContainer > p {
+  font-size: 0.75rem;
+  color: rgba(20, 20, 20, 0.75);
+  font-family: 'Philosopher', sans-serif;
+}
+
+.inputContainer img {
+  width: 42px;
+  height: 42px;
+  object-fit: contain;
+  cursor: pointer;
+  transition: transform 0.15s ease;
+}
+
+.inputContainer img:hover {
+  transform: scale(1.1);
 }
 
 .mobInput,
 .mobBtn,
 .delBtn {
-  width: 55%;
-  background-color: var(--menu-grey);
-  border: 0;
-  border-radius: 10px;
+  background-color: rgba(255, 255, 255, 0.15);
+  color: var(--ink-dark);
+  border: 1px solid var(--border-dark);
+  font-family: 'Megrim', sans-serif;
+  font-weight: bold;
   font-size: 0.9rem;
-  margin: 0 auto;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.mobInput {
+  width: 80%;
+  height: 45%;
+  text-align: center;
+  padding: 3px 2px;
+}
+
+.mobInput:focus {
+  outline: none;
+  background-color: rgba(255, 255, 255, 0.3);
+  box-shadow: 0 0 0 2px rgba(0, 0, 0, 0.2);
 }
 
 .mobBtn {
-  background-color: var(--light-grey);
-  border: 2px solid var(--bg-grey);
-  width: fit-content;
+  width: 100%;
+  padding: 4px 2px;
+  font-size: 0.75rem;
+  cursor: pointer;
 }
 
-.active {
-   background-color: var(--bg-grey);
+.mobBtn:hover,
+.delBtn:hover {
+  background-color: rgb(188, 188, 188);
+  border-color: var(--ink-dark);
+}
+
+.mobBtn.active {
+  background-color: var(--btn-active-bg);
+  color: var(--btn-active-text);
+  border-color: var(--ink-dark);
 }
 
 .delBtn {
   width: fit-content;
   height: fit-content;
-  padding: 5px 10px;
-  margin: 5px auto;
+  padding: 4px 10px;
+  margin: auto;
+  cursor: pointer;
 }
 
-img {
-  width: 80%;
-  margin: 0 auto;
+/* --- Right Panel: Menu / Folders --- */
+#menu {
+  flex: 0 0 auto;
+  width: 22%;
+  min-width: 230px;
+  background-color: var(--bg-roller);
+  border-left: 4px solid rgba(0, 0, 0, 0.45);
+  padding: 14px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
 }
 
-.inputContainer > p {
-  display: inline;
+#newFolder {
+  background-color: var(--bg-input);
+  color: var(--ink-dark);
+  border: 1px solid rgb(68, 68, 68);
+  font-family: 'Megrim', sans-serif;
+  font-weight: bold;
+  font-size: 1rem;
+  min-height: 38px;
+  padding: 6px 10px;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
 }
 
+#newFolder:hover {
+  background-color: rgb(188, 188, 188);
+  border-color: var(--ink-dark);
+}
+
+#menu input[type="text"] {
+  width: 100%;
+  background-color: rgba(255, 255, 255, 0.2);
+  color: var(--ink-dark);
+  border: 1px solid var(--border-dark);
+  padding: 6px 8px;
+  font-family: 'Philosopher', sans-serif;
+}
+
+#menu input[type="text"]:focus {
+  outline: none;
+  background-color: rgba(255, 255, 255, 0.35);
+}
+
+.ulMobs {
+  padding: 4px 0 4px 10px;
+}
+
+summary,
+.liMob {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 6px;
+  background-color: var(--bg-stat-middle);
+  border: 1px solid var(--border-dark);
+  padding: 6px 8px;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+
+summary {
+  font-size: 1.15rem;
+  font-weight: bold;
+  margin-bottom: 4px;
+}
+
+summary:hover {
+  background-color: var(--bg-stat-band);
+}
+
+.liMob {
+  background-color: var(--bg-stat-band);
+  border-left: 4px solid var(--color-change);
+  margin: 4px 0;
+  font-family: 'Philosopher', sans-serif;
+  font-weight: bold;
+  cursor: default;
+}
+
+.menuBtnContainer {
+  display: flex;
+  gap: 3px;
+}
+
+.menuBtnContainer > button {
+  padding: 2px 7px;
+  background-color: var(--bg-input);
+  color: var(--ink-dark);
+  border: 1px solid var(--border-dark);
+  font-family: 'Megrim', sans-serif;
+  font-weight: bold;
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+
+.menuBtnContainer > button:hover {
+  background-color: var(--btn-active-bg);
+  color: var(--btn-active-text);
+}
+
+/* --- Dialogs --- */
+dialog {
+  background-color: var(--bg-roller);
+  color: var(--ink-dark);
+  border: 2px solid var(--border-dark);
+  padding: 20px;
+  max-width: 800px;
+  width: 90%;
+}
+
+dialog::backdrop {
+  background-color: rgba(0, 0, 0, 0.55);
+}
+
+#formContainer {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.formInputContainer {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.formInputContainer label,
+#addToBoardDialog label {
+  font-size: 0.9rem;
+  font-weight: bold;
+}
+
+.formInputContainer input,
+.formInputContainer textarea,
+#color,
+#nToBoard {
+  background-color: var(--bg-input);
+  color: var(--ink-dark);
+  border: 1px solid var(--border-dark);
+  padding: 6px 8px;
+  font-family: 'Philosopher', sans-serif;
+  transition: background-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.formInputContainer input:focus,
+.formInputContainer textarea:focus,
+#color:focus,
+#nToBoard:focus {
+  outline: none;
+  background-color: rgb(188, 188, 188);
+  box-shadow: 0 0 0 2px rgba(0, 0, 0, 0.2);
+}
+
+#color,
+#color option {
+  background-color: var(--color-change);
+  font-weight: bold;
+}
+
+.formInputContainer textarea {
+  resize: none;
+  field-sizing: content;
+  width: 100%;
+  min-height: 120px;
+}
+
+.formInputContainer:last-child {
+  grid-column: 1 / span 3;
+}
+
+dialog button {
+  background-color: var(--bg-input);
+  color: var(--ink-dark);
+  border: 1px solid var(--border-dark);
+  font-family: 'Megrim', sans-serif;
+  font-weight: bold;
+  padding: 8px 16px;
+  margin-right: 6px;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+
+dialog button:hover {
+  background-color: var(--btn-active-bg);
+  color: var(--btn-active-text);
+}
+
+#addToBoardDialog {
+  max-width: fit-content;
+}
+
+#addToBoardDialog form {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+#nToBoard {
+  width: 70px;
+  text-align: center;
+}
+
+/* --- Number Input Spinners --- */
 input[type="number"] {
-  appearance: textfield; /* hides spinner by default */
+  appearance: textfield;
 }
 
 input[type="number"]:hover,
 input[type="number"]:focus {
   appearance: auto;
+}
+
+/* --- Responsive Breakpoint --- */
+@media (max-width: 900px) {
+  body {
+    height: auto;
+    overflow: auto;
+  }
+
+  #allContainer {
+    flex-direction: column-reverse;
+    height: auto;
+  }
+
+  #menu {
+    width: 100%;
+    border-left: none;
+    border-bottom: 4px solid rgba(0, 0, 0, 0.45);
+  }
 }
